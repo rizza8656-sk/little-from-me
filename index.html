@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little From Me 💗</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow:hidden;
+ background:linear-gradient(145deg,#ffd9e8,#fff0f5,#f9d4e5);
+ font-family:Georgia,serif;color:#a74770;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;
+}
+.card{
+ width:90%;max-width:370px;background:#fffafc;
+ padding:27px 20px;border-radius:28px;
+ border:2px solid white;
+ box-shadow:0 10px 35px #c56b9250;
+ z-index:2;max-height:90vh;overflow:auto;
+}
+h1{font-size:26px;color:#d94e85}
+h2{font-size:21px}
+p{line-height:1.7}
+.teddy{font-size:76px;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+button{
+ border:0;border-radius:25px;padding:13px 22px;
+ background:#ed78a5;color:white;font-size:15px;
+ cursor:pointer;margin:7px;
+}
+#game,#letter,#final{display:none}
+#hearts{font-size:30px;letter-spacing:8px}
+.envelope{font-size:65px;cursor:pointer;animation:bob 2s infinite}
+#message{font-size:18px;color:#d94e85}
+.heart{
+ position:fixed;bottom:-30px;
+ animation:rise 5s linear forwards;pointer-events:none;
+}
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(30deg);opacity:0}
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+<section id="start">
+ <div class="teddy">🧸</div>
+ <h1>A Little From Me 💌</h1>
+ <p>Heyyyy Baba! 💗</p>
+ <p>Someone has a tiny surprise for you...</p>
+ <p>But first, you have to unlock it. 🎀</p>
+ <button onclick="startGame()">Let's see! 💗</button>
+</section>
+
+<section id="game">
+ <h1>A Little Mission 🎀</h1>
+ <div class="teddy">🐻</div>
+ <p>Collect all 3 hearts to unlock your surprise!</p>
+ <div id="hearts">♡ ♡ ♡</div>
+ <button onclick="collect()">Catch a heart 💕</button>
+ <p id="count">Hearts collected: 0/3</p>
+</section>
+
+<section id="letter">
+ <h1>Yayyyy! You did it! 🥹</h1>
+ <p>Your surprise is waiting inside this envelope...</p>
+ <div class="envelope" onclick="openLetter()">💌</div>
+ <p>Tap the envelope, Baba!</p>
+</section>
+
+<section id="final">
+ <div class="teddy">🧸💗</div>
+ <h1>A Little Letter For You</h1>
+ <p id="message">
+ Dear Baba,<br><br>
+ I'm really sorry if I hurt you.
+ I never want little misunderstandings
+ to come between us.<br><br>
+ You're my favourite notification,
+ my favourite person and my favourite
+ reason to smile. 🥹<br><br>
+ I wish I could send you a million hugs
+ and kisses through this screen! 💋<br><br>
+ Please forgive me? ❤️<br><br>
+ <b>I LOVE YOU SO MUCH, BABA! 💗</b>
+ </p>
+ <h2>Forever sending you love! 🎀</h2>
+ <button onclick="celebrate()">One more surprise! ✨</button>
+ <p id="extra"></p>
+</section>
+
+</div>
+
+<script>
+let n=0;
+
+function show(id){
+ document.querySelectorAll(".card section")
+ .forEach(s=>s.style.display="none");
+ document.getElementById(id).style.display="block";
+}
+
+function startGame(){show("game")}
+
+function collect(){
+ if(n<3)n++;
+ document.getElementById("hearts").innerHTML=
+ "💗 ".repeat(n)+"♡ ".repeat(3-n);
+ document.getElementById("count").innerText=
+ "Hearts collected: "+n+"/3";
+ if(n===3)setTimeout(()=>show("letter"),600);
+}
+
+function openLetter(){
+ show("final");
+ rain();
+}
+
+function rain(){
+ for(let i=0;i<45;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerText=["💗","💕","✨","🌸"]
+  [Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDelay=Math.random()*2+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+ }
+}
+
+function celebrate(){
+ document.getElementById("extra").innerHTML=
+ "SURPRISEEEE! 🎉 You are loved more than all the stars in the sky! 🌙💗 MWAHHH!";
+ rain();
+}
+
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerText="♡";
+ h.style.left=Math.random()*100+"vw";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},1000);
+</script>
+
+</body>
+</html>
